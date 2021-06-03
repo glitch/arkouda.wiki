@@ -39,3 +39,14 @@ make install
 # Note: if you build with -DARROW_BUILD_STATIC=ON you should have a file 
 # libarrow_bundled_dependencies.a which contains the deps; like an `uber-jar` in java
 ```
+
+## Arrow c_glib for C api
+```
+# We installed arrow-cpp in an alternate location update library path
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/local/lib
+
+# In root arrow source directory
+meson setup c_glib.build c_glib/ --buildtype=release --prefix=$HOME/local
+
+meson compile -C c_glib.build
+```
