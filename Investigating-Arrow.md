@@ -4,6 +4,27 @@ Investigating how to build Apache Arrow with Parquet support for use with Chapel
 
 Chapel will likely need the `C`/glibc wrapper to call the external procedures.
 
+# Install libs
+(Recommended approach)
+User your system's package manager to install the appropriate libraries.
+```
+sudo apt update
+sudo apt install -y -V ca-certificates lsb-release wget
+wget https://apache.jfrog.io/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
+sudo apt install -y -V ./apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
+sudo apt update
+sudo apt install libarrow-dev
+sudo apt install libarrow-glib-dev
+sudo apt install libarrow-dataset-dev libarrow-flight-dev
+sudo apt install libparquet-dev libparquet-glib-dev
+sudo apt install libplasma-dev libplasma-glib-dev
+```
+
+Things should be installed in
+`/usr/include`
+`/usr/lib` & `/usr/lib/x86_64-linux-gnu/` etc.
+
+# Compiling from Source
 ### Building
 See [arrow/cpp build instructions](https://github.com/apache/arrow/blob/c420ce284ceb5ee3c807b1a7159bb11d4bc88b3a/docs/source/developers/cpp/building.rst)
 Build command for building `arrow/cpp`
