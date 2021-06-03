@@ -5,6 +5,7 @@ Investigating how to build Apache Arrow with Parquet support for use with Chapel
 Chapel will likely need the `C`/glibc wrapper to call the external procedures.
 
 ### Building
+See [arrow/cpp build instructions](https://github.com/apache/arrow/blob/c420ce284ceb5ee3c807b1a7159bb11d4bc88b3a/docs/source/developers/cpp/building.rst)
 Build command for building `arrow/cpp`
 ```bash
 # In arrow/cpp directory
@@ -16,3 +17,5 @@ cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -D
 I trimmed the args down to just cmake which works, but adding parquet support back in looks like it needs openssl-dev which I didn't have installed.
 
 `Solution!` This required deactivating conda `conda deactivate` because it was running into the openssl items installed in conda versus the local OS.
+
+Now run `make` in the same directory (release)
