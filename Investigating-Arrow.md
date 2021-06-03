@@ -30,12 +30,15 @@ cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -D
 # make parquet -j4
 # Make everything you configured
 make -j4
-
-# When it's done you should be able to install it in your $PREFIX location
-make install
-
-# Note: if you build with -DARROW_BUILD_STATIC=ON you should have a file libarrow_bundled_dependencies.a which contains all of the deps.
-# Kind of like an `uber-jar` in java
 ```
 
 This should build a "release" under the `release` folder.  For me this looks like `.../arrow/cpp/release/release/`.
+
+### Install
+```
+# When it's done you should be able to install it in your $PREFIX location
+make install
+
+# Note: if you build with -DARROW_BUILD_STATIC=ON you should have a file 
+# libarrow_bundled_dependencies.a which contains the deps; like an `uber-jar` in java
+```
