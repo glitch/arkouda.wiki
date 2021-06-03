@@ -26,8 +26,10 @@ cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -D
 cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_PLASMA=ON -DARROW_WITH_ZLIB=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_STATIC=ON PARQUET_BUILD_EXECUTABLES=ON -DCMAKE_INSTALL_PREFIX:PATH=$HOME/local ..
 
 # Make has separate targets for things, use -j# to speed up the build
-make arrow -j4
-make parquet -j4
+# make arrow -j4
+# make parquet -j4
+# Make everything you configured
+make -j4
 ```
 
 This should build a "release" under the `release` folder.  For me this looks like `.../arrow/cpp/release/release/`.
