@@ -56,8 +56,72 @@ We'll probably need to do something similar for the actual shared library files 
 * /usr/include/plasma-glib
 * /usr/lib/x86_64-linux-gnu  __this contains the libraries for arrow, parquet, glib versions, etc.__
 
+## Another Example
+Create and print Arrow array from Chapel
+```
+// Trying to link in Apache arrow libs.
+
+// Compile it:
+// chpl arrow.chpl -I/usr/lib/x86_64-linux-gnu/glib-2.0/include/ -I/usr/include/glib-2.0/ -I/usr/include/arrow-glib/ -L/usr/lib/x86_64-linux-gnu/ -larrow-glib
+
+/** fake.h contents to separate the #include headers
+  #include "stdlib.h"
+  #include "arrow-glib/version.h"
+  #include "arrow-glib/arrow-glib.h"
+  #include "parquet-glib/arrow-file-reader.h"
+*/
+// require "fake.h";  // Use this if you want the require headers managed separately.
+require "stdlib.h";
+require "arrow-glib/version.h";
+require "arrow-glib/arrow-glib.h";
+require "parquet-glib/arrow-file-reader.h";
+
+private use CPtr;
+private use SysCTypes;
+
+extern const GARROW_VERSION_MAJOR: int(32);
+
+writeln("Arrow major version:", GARROW_VERSION_MAJOR);
 
 
+private extern proc garrow_int32_array_builder_new(): c_void_ptr;
+private extern proc garrow_int32_array_builder_append_value(b: c_void_ptr, val:c_int, gerr: c_void_ptr):bool;
+private extern proc garrow_array_builder_finish(b: c_void_ptr, gerr: c_void_ptr): c_void_ptr;
+private extern proc garrow_array_get_length(a: c_void_ptr): int;
+private extern proc garrow_int32_array_get_value(a: c_void_ptr, idx:c_long):int;
+
+var foo:c_void_ptr;
+var builder = garrow_int32_array_builder_new();
+var success = garrow_int32_array_builder_append_value(builder, 10, foo);
+success = garrow_int32_array_builder_append_value(builder, 20, foo);
+success = garrow_int32_array_builder_append_value(builder, 30, foo);
+writeln("success?", success);
+
+var a = garrow_array_builder_finish(builder, foo);
+var a_size = garrow_array_get_length(a);
+writeln("arrow array size, a_size:", a_size);
+var val=0;
+var idx:int(64);
+writeln("Read back Arrow array and print values.");
+for idx in 0..a_size-1 {
+    val = garrow_int32_array_get_value(a, idx);
+    writeln("idx:", idx, " val:", val);
+}
+```
+Compile it & run it
+```
+chpl arrow.chpl -I/usr/lib/x86_64-linux-gnu/glib-2.0/include/ -I/usr/include/glib-2.0/ -I/usr/include/arrow-glib/ -L/usr/lib/x86_64-linux-gnu/ -larrow-glib
+./arrow
+
+# Output
+Arrow major version:4
+success?true
+arrow array size, a_size:3
+Read back Arrow array and print values.
+idx:0 val:10
+idx:1 val:20
+idx:2 val:30
+```
 
 # Compiling from Source
 ### Building
