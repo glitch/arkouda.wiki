@@ -12,5 +12,5 @@ mkdir release
 cd release
 cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_TESTS=ON ..
 ```
->>Fails
+`Fails`
 I trimmed the args down to just cmake which works, but adding parquet support back in looks like it needs openssl-dev which I didn't have installed.
