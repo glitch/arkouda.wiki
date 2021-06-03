@@ -7,8 +7,10 @@ Chapel will likely need the `C`/glibc wrapper to call the external procedures.
 ### Building
 See [arrow/cpp build instructions](https://github.com/apache/arrow/blob/c420ce284ceb5ee3c807b1a7159bb11d4bc88b3a/docs/source/developers/cpp/building.rst)
 Build command for building `arrow/cpp`
+
 ```bash
 # In arrow/cpp directory
+git checkout apache-arrow-0.17.1 
 mkdir release
 cd release
 cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_TESTS=ON ..
