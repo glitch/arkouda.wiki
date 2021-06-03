@@ -19,3 +19,13 @@ I trimmed the args down to just cmake which works, but adding parquet support ba
 `Solution!` This required deactivating conda `conda deactivate` because it was running into the openssl items installed in conda versus the local OS.
 
 Now run `make` in the same directory (release)
+
+```
+cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_STATIC=ON PARQUET_BUILD_EXECUTABLES=ON ..
+
+# Make has separate targets for things, use -j# to speed up the build
+make arrow -j4
+make parquet -j4
+```
+
+This should build a "release" under the `release` folder.  For me this looks like `.../arrow/cpp/release/release/`.
