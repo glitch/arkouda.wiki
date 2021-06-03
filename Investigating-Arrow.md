@@ -38,6 +38,17 @@ chpl arrow.chpl -I/usr/lib/x86_64-linux-gnu/glib-2.0/include/ -I/usr/include/gli
 ./arrow -nl 1
 ```
 
+### Places you'll care about
+* /usr/lib/x86_64-linux-gnu/glib-2.0/include
+* /usr/include/glib-2.0/
+* /usr/include/arrow-glib/
+* /usr/include/parquet-glib
+* /usr/include/plasma-glib
+* /usr/lib/x86_64-linux-gnu  __this contains the libraries for arrow, parquet, glib versions, etc.__
+
+
+
+
 # Compiling from Source
 ### Building
 See [arrow/cpp build instructions](https://github.com/apache/arrow/blob/c420ce284ceb5ee3c807b1a7159bb11d4bc88b3a/docs/source/developers/cpp/building.rst)
