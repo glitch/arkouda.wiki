@@ -24,6 +24,20 @@ Things should be installed in
 `/usr/include`
 `/usr/lib` & `/usr/lib/x86_64-linux-gnu/` etc.
 
+## Sample Chapel program
+```
+// Trying to link in Apache arrow libs.
+require "/usr/include/arrow-glib/version.h";
+extern const GARROW_VERSION_MAJOR: int(32);
+writeln("Arrow major version:", GARROW_VERSION_MAJOR);
+```
+
+I saved this as `arrow.chpl`, now lets compile it, this worked for me:
+```
+chpl arrow.chpl -I/usr/lib/x86_64-linux-gnu/glib-2.0/include/ -I/usr/include/glib-2.0/
+./arrow -nl 1
+```
+
 # Compiling from Source
 ### Building
 See [arrow/cpp build instructions](https://github.com/apache/arrow/blob/c420ce284ceb5ee3c807b1a7159bb11d4bc88b3a/docs/source/developers/cpp/building.rst)
