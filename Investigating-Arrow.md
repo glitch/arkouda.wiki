@@ -15,4 +15,4 @@ cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -D
 `Fails`
 I trimmed the args down to just cmake which works, but adding parquet support back in looks like it needs openssl-dev which I didn't have installed.
 
-`Solution!` This required deactivating conda `conda deactivate`
+`Solution!` This required deactivating conda `conda deactivate` because it was running into the openssl items installed in conda versus the local OS.
