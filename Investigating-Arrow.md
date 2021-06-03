@@ -38,6 +38,16 @@ chpl arrow.chpl -I/usr/lib/x86_64-linux-gnu/glib-2.0/include/ -I/usr/include/gli
 ./arrow -nl 1
 ```
 
+It's probably a good idea in the future to make our own `fake.h` header file and pull in the relative-path includes that way.
+i.e.
+```c
+#include "arrow-glib/version.h"
+```
+In `fake.h`, then in the chapel program replace `require "/usr/include/arrow-glib/version.h"` with `require "fake.h"` and on the command line compilation step you can use `-I/usr/lib/x86_64-linux-gnu/glib-2.0/include/ -I/usr/include/glib-2.0/ -I/usr/include/arrow-glib/` args to specify the paths to find includes.
+
+We'll probably need to do something similar for the actual shared library files using `-L`, `-l`, and `-ldflags` ... disclaimer, I don't fully understand how all of those parts work together.
+
+ 
 ### Places you'll care about
 * /usr/lib/x86_64-linux-gnu/glib-2.0/include
 * /usr/include/glib-2.0/
