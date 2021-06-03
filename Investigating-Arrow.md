@@ -9,24 +9,19 @@ See [arrow/cpp build instructions](https://github.com/apache/arrow/blob/c420ce28
 Build command for building `arrow/cpp`
 
 ```bash
+# WARNING: If conda is activate it will mess up the library paths
+conda deactivate
+
 # In arrow/cpp directory
 git checkout apache-arrow-0.17.1 
 mkdir release
 cd release
-cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_TESTS=ON ..
+cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_PLASMA=ON -DARROW_WITH_ZLIB=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_STATIC=ON PARQUET_BUILD_EXECUTABLES=ON -DCMAKE_INSTALL_PREFIX:PATH=$HOME/local ..
 ```
-`Fails`
-I trimmed the args down to just cmake which works, but adding parquet support back in looks like it needs openssl-dev which I didn't have installed.
-
-`Solution!` This required deactivating conda `conda deactivate` because it was running into the openssl items installed in conda versus the local OS.
 
 Now run `make` in the same directory (release)
 
 ```
-cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_STATIC=ON PARQUET_BUILD_EXECUTABLES=ON -DCMAKE_INSTALL_PREFIX:PATH=$HOME/local..
-# alt with more stuff enabled
-cmake -DARROW_CSV=ON -DARROW_DATASET=ON -DARROW_FILESYSTEM=ON -DARROW_JSON=ON -DARROW_PARQUET=ON -DARROW_PLASMA=ON -DARROW_WITH_ZLIB=ON -DARROW_BUILD_EXAMPLES=ON -DARROW_BUILD_UTILITIES=ON -DARROW_BUILD_STATIC=ON PARQUET_BUILD_EXECUTABLES=ON -DCMAKE_INSTALL_PREFIX:PATH=$HOME/local ..
-
 # Make has separate targets for things, use -j# to speed up the build
 # make arrow -j4
 # make parquet -j4
