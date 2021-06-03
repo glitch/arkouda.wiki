@@ -123,7 +123,7 @@ idx:1 val:20
 idx:2 val:30
 ```
 
-# Compiling from Source
+# Compiling from Source :: Not Working Yet
 ### Building
 See [arrow/cpp build instructions](https://github.com/apache/arrow/blob/c420ce284ceb5ee3c807b1a7159bb11d4bc88b3a/docs/source/developers/cpp/building.rst)
 Build command for building `arrow/cpp`
