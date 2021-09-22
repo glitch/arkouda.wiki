@@ -35,7 +35,7 @@ compilation terminated.
 
 `iostream` is not a standard C library, it's a C++ lib and since the pyarrow/Arrow implementation we're trying to call is a C++ one it can't find those... which is likely because Chapel is only really supporting C external calls (caveat, I'm still new at this, you could _probably_ get it to work by changing up the underlying compiler or plumbing in the C++ libs, etc.)
 
-That said, there is a C wrapper for pyarrow which is best installed through your favorite package manager.  See Arrow's install notes for your platform:
+That said, there is a C wrapper for Arrow which is best installed through your favorite package manager.  See Arrow's install notes for your platform:
 - https://arrow.apache.org/install/
 
 Currently if we want to try to include Arrow support in Arkouda, I think going the route of the C wrapper is probably best.
