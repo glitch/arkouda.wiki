@@ -34,3 +34,4 @@ Manylinux is a project which facilitates the building and distribution of "binar
   * https://arrow.apache.org/install/
 * Pyarrow docs mention it is possible to call via Cython, maybe this is another packaging strategy?
   * https://arrow.apache.org/docs/python/extending.html#
+* https://thomastrapp.com/blog/building-a-pypi-package-for-a-modern-cpp-project/
