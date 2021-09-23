@@ -28,3 +28,5 @@ Manylinux is a project which facilitates the building and distribution of "binar
     * https://python-packaging-tutorial.readthedocs.io/en/latest/binaries_dependencies.html
 * Official Apache Arrow install page has all of the various pre-built packages for various systems
     * https://arrow.apache.org/install/
+* Pyarrow docs mention it is possible to call via Cython, maybe this is another packaging strategy?
+    * https://arrow.apache.org/docs/python/extending.html#
