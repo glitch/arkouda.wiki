@@ -19,3 +19,8 @@ Manylinux is a project which facilitates the building and distribution of "binar
 3. Ideally we could house this as a side project in the Bears-R-Us org
 4. We should be able to look at how the `pyzmq` and `h5py` projects do this.
 5. At some point we will need to figure out how the Chapel team will want to integrate this ... and whether it makes sense.
+
+
+## Misc Notes
+* Tutorial on python packaging for binary extensions
+    * https://python-packaging-tutorial.readthedocs.io/en/latest/binaries_dependencies.html
