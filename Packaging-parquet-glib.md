@@ -15,7 +15,8 @@ Just like python packages like `h5py` and `pyarrow` include compiled binaries an
 
 Manylinux is a project which facilitates the building and distribution of "binary Python extensions as wheels on Linux".  (My understanding is that it provides a docker image to aid in the building portion of the binary extension which can be used on a variety of linux distributions.)  If we are going to try and re-package the `arrow` C-API this looks like a tool which may help us do it.
 
-* h5py workflow for their manylinux builds
+* h5py also uses manylinux to build their binary extensions
+  * https://github.com/h5py/hdf5-manylinux
   * https://github.com/h5py/hdf5-manylinux/blob/master/.github/workflows/build-image.yml
 
 ### Sketching out a path
