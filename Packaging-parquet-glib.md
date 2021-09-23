@@ -1,0 +1,21 @@
+## Purpose
+We need an easy way for a user to install a C-API version of parquet (and in the future arrow) for use with Arkouda.
+
+## What we looked at
+We looked at `pyarrow` but it wraps the C++ API which we can't link our Chapel based code against.  A C-API wrapper for Arrow/Parquet/etc. exists here: https://github.com/apache/arrow/tree/master/c_glib which can be manually compiled or installed through your system's package manager if you have super user privileges.  Ideally we're looking for an easy way for a user to get this library installed via `pip`
+
+## Binary Python Extension Strategy
+Just like python packages like `h5py` and `pyarrow` include compiled binaries and headers in theory we should be able to create our own python wrapper/extension package to include the arrow-glib and parquet-glib C-API which can be installed with pip.  This wiki page is going to document that option.
+
+### manylinux
+* https://github.com/pypa/manylinux
+* https://github.com/pypa/python-manylinux-demo
+
+Manylinux is a project which facilitates the building and distribution of "binary Python extensions as wheels on Linux".  (My understanding is that it provides a docker image to aid in the building portion of the binary extension which can be used on a variety of linux distributions.)  If we are going to try and re-package the `arrow` C-API this looks like a tool which may help us do it.
+
+### Sketching out a path
+1. Rebuild the arrow/parquet-glib C wrapper library from here https://github.com/apache/arrow/tree/master/c_glib making paths relative so a user can install them locally?  Or is this something the pip install can do, making things _re-locateable_?
+2. Create the binary python package which can be either manually installed or uploaded to pip
+3. Ideally we could house this as a side project in the Bears-R-Us org
+4. We should be able to look at how the `pyzmq` and `h5py` projects do this.
+5. At some point we will need to figure out how the Chapel team will want to integrate this ... and whether it makes sense.
