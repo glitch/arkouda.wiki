@@ -15,6 +15,9 @@ Just like python packages like `h5py` and `pyarrow` include compiled binaries an
 
 Manylinux is a project which facilitates the building and distribution of "binary Python extensions as wheels on Linux".  (My understanding is that it provides a docker image to aid in the building portion of the binary extension which can be used on a variety of linux distributions.)  If we are going to try and re-package the `arrow` C-API this looks like a tool which may help us do it.
 
+* h5py workflow for their manylinux builds
+  * https://github.com/h5py/hdf5-manylinux/blob/master/.github/workflows/build-image.yml
+
 ### Sketching out a path
 1. Rebuild the arrow/parquet-glib C wrapper library from here https://github.com/apache/arrow/tree/master/c_glib making paths relative so a user can install them locally?  Or is this something the pip install can do, making things _re-locateable_?
 2. Create the binary python package which can be either manually installed or uploaded to pip
@@ -25,8 +28,8 @@ Manylinux is a project which facilitates the building and distribution of "binar
 
 ## Misc Notes
 * Tutorial on python packaging for binary extensions
-    * https://python-packaging-tutorial.readthedocs.io/en/latest/binaries_dependencies.html
+  * https://python-packaging-tutorial.readthedocs.io/en/latest/binaries_dependencies.html
 * Official Apache Arrow install page has all of the various pre-built packages for various systems
-    * https://arrow.apache.org/install/
+  * https://arrow.apache.org/install/
 * Pyarrow docs mention it is possible to call via Cython, maybe this is another packaging strategy?
-    * https://arrow.apache.org/docs/python/extending.html#
+  * https://arrow.apache.org/docs/python/extending.html#
