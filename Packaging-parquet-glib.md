@@ -26,3 +26,5 @@ Manylinux is a project which facilitates the building and distribution of "binar
 ## Misc Notes
 * Tutorial on python packaging for binary extensions
     * https://python-packaging-tutorial.readthedocs.io/en/latest/binaries_dependencies.html
+* Official Apache Arrow install page has all of the various pre-built packages for various systems
+    * https://arrow.apache.org/install/
