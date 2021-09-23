@@ -2,7 +2,9 @@
 We need an easy way for a user to install a C-API version of parquet (and in the future arrow) for use with Arkouda.
 
 ## What we looked at
-We looked at `pyarrow` but it wraps the C++ API which we can't link our Chapel based code against.  A C-API wrapper for Arrow/Parquet/etc. exists here: https://github.com/apache/arrow/tree/master/c_glib which can be manually compiled or installed through your system's package manager if you have super user privileges.  Ideally we're looking for an easy way for a user to get this library installed via `pip`
+* We looked at `pyarrow` but it wraps the C++ API which we can't link our Chapel based code against.
+* A C-API wrapper for Arrow/Parquet/etc. exists here: https://github.com/apache/arrow/tree/master/c_glib which can be manually compiled or installed through your system's package manager if you have super user privileges.  Ideally we're looking for an easy way for a user to get this library installed via `pip`
+* fastparquet - This can be installed via `conda` or `pip` and it uses Cython to access Parquet files.  Theoretically this is an underlying C-api itself and we _should_ be able to call the python funcs from C code (and in theory from Chapel), but I'm not overly familiar with how that works.  The Cython tutorial has an example and some documentation here: https://cython.readthedocs.io/en/latest/src/tutorial/embedding.html  I don't think you can call any old python function, only those specifically made compatible via cython compilation ... although this is out of my wheel-house so that could be inaccurate.
 
 ## Binary Python Extension Strategy
 Just like python packages like `h5py` and `pyarrow` include compiled binaries and headers in theory we should be able to create our own python wrapper/extension package to include the arrow-glib and parquet-glib C-API which can be installed with pip.  This wiki page is going to document that option.
