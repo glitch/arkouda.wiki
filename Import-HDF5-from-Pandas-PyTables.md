@@ -2,8 +2,17 @@
 https://github.com/Bears-R-Us/arkouda/issues/953
 
 ## Creating the file
+The HDF5 file was created using the Arkouda Notebook https://github.com/Bears-R-Us/ArkoudaNotebooks/blob/master/NYCTaxi.ipynb
+1. Download https://s3.amazonaws.com/nyc-tlc/trip+data/yellow_tripdata_2020-01.csv
+2. `head yellow_tripdata_2020-01.csv > yellow_tripdata_2020-01-head10.csv`
+3. Modify the Notebook to read the appropriate file and add
+  - `df.to_hdf("yellow_tripdata_2020-01-head10.h5", key="data", format="table", mode="w")`
+  - requires PyTable
+4. Run the Notebook to generate the file
+5. `h5ls -drv yellow_tripdata_2020-01-head10.h5/data/table` Should print out the relevant portions
 
 ## Issues with Chapel HDF5 Table API
+It was necessary to modify the Chapel HDF5 module's `H5TBget_field_info` (line 1992) signature because you can't write into a `c_string` since it is a constant (field_names).  Also the `field_sizes` and `field_offsets` are arrays not single numeric values.  The following code sample shows the modified function signature for the extern C function.
 
 ### Sample compilation line for linking in HDF5 libs
 ```
@@ -30,7 +39,7 @@ extern proc H5TBget_field_info(loc_id : C_HDF5.hid_t,
 // Converted & loaded to pandas dataframe via ArkoudaNotebook:
 //   https://github.com/Bears-R-Us/ArkoudaNotebooks/blob/master/NYCTaxi.ipynb
 // Written out via Pandas+PyTables `to_hdf` function:
-//   df.to_hdf("yellow_tripdata_2020-01-head10.h5", key="data", mode="w")
+//   df.to_hdf("yellow_tripdata_2020-01-head10.h5", key="data", format="table", mode="w")
 var fn = "yellow_tripdata_2020-01-head10.h5";
 var file_id = C_HDF5.H5Fopen(fn.c_str(), C_HDF5.H5F_ACC_RDONLY, C_HDF5.H5P_DEFAULT);
 
@@ -64,4 +73,17 @@ for i in 0..<nfields {
 }
 
 C_HDF5.H5Fclose(file_id);
+```
+
+### Output
+```
+nfields:5, nrecords:9
+type_size:152
+field_sizes:8 64 56 16 1
+field_offsets:0 8 72 128 144
+field_name:index
+field_name:values_block_0
+field_name:values_block_1
+field_name:values_block_2
+field_name:values_block_3
 ```
