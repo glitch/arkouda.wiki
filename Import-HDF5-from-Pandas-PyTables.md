@@ -75,7 +75,7 @@ for i in 0..<nfields {
 C_HDF5.H5Fclose(file_id);
 ```
 
-### Output
+### Program Output
 ```
 nfields:5, nrecords:9
 type_size:152
@@ -86,4 +86,16 @@ field_name:values_block_0
 field_name:values_block_1
 field_name:values_block_2
 field_name:values_block_3
+```
+
+### h5ls output
+Relevant section of the h5ls command `h5ls -drv yellow_tripdata_2020-01-head10.csv/data/table`
+```
+    Type:      struct {
+                   "index"            +0    native long
+                   "values_block_0"   +8    [8] native double
+                   "values_block_1"   +72   [7] native long
+                   "values_block_2"   +128  [2] native long
+                   "values_block_3"   +144  [1] native 8-bit field
+               } 145 bytes
 ```
