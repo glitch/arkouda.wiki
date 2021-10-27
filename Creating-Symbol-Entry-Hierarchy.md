@@ -20,25 +20,40 @@ AbstractSymEntry
 use Set;
 use Map;
 
+// Internal Types so we don't have to rely on strings
+enum EntryType {
+    Abstract,
+    TypedArray,
+    PrimitiveTypedArray,
+    ComplexTypedArray,
+    Composite,
+    SegStringComposite,
+    CategoricalComposite,
+    GroupByComposite,
+    Anything,
+    Unknown,
+    None
+}
+
 class AbstractSymEntry {
-    var className:string;
-    var assignableClasses:set(string);
+    var entryType:EntryType;
+    var assignableTypes:set(EntryType);
     proc init() {
-        this.className = "AbstractSymEntry";
-        this.assignableClasses = new set(string);
-        assignableClasses.add(this.className);
+        this.entryType = EntryType.Abstract;
+        this.assignableTypes = new set(EntryType);
+        this.assignableTypes.add(this.entryType);
     }
 
-    proc isAssignableTo(className):bool {
-        return assignableClasses.contains(className);
+    proc isAssignableTo(entryType):bool {
+        return assignableTypes.contains(entryType);
     }
 }
 
 class CompositeSymEntry:AbstractSymEntry {
     proc init() {
         super.init();
-        this.className = "CompositeSymEntry";
-        assignableClasses.add(this.className);
+        this.entryType = EntryType.Composite;
+        assignableTypes.add(this.entryType);
     }
 
     proc doCompositeThing(){
@@ -49,8 +64,8 @@ class CompositeSymEntry:AbstractSymEntry {
 class SegStringSymEntry:CompositeSymEntry {
     proc init() {
         super.init();
-        this.className = "SegStringSymEntry";
-        assignableClasses.add(this.className);
+        this.entryType = EntryType.SegStringComposite;
+        assignableTypes.add(this.entryType);
     }
 
     proc doSegStringThing() {
@@ -61,9 +76,11 @@ class SegStringSymEntry:CompositeSymEntry {
 
 
 proc listAssignmentProps(in entry: borrowed AbstractSymEntry) {
-    writeln("entry has rawClass: ", entry.className);
-    for c in {"AbstractSymEntry", "CompositeSymEntry", "SegStringSymEntry"} {
-        writeln("  entry.isAssignableTo(", c, "): ", entry.isAssignableTo(c));
+    writeln("entry has type: ", entry.entryType);
+    for c in EntryType {
+        if entry.isAssignableTo(c){
+            writeln("  entry.isAssignableTo(", c, "): ", entry.isAssignableTo(c));
+        }
     }
 }
 
@@ -85,16 +102,13 @@ for i in 1..4 {
     var x:AbstractSymEntry = lookup.getBorrowed(id);
     writeln("id: " + id);
     listAssignmentProps(x);
-    select(x.className) {
-        when("AbstractSymEntry") {
-
-        }
-        when("CompositeSymEntry") {
+    select(x.entryType) {
+        when(EntryType.Composite) {
             var y:CompositeSymEntry = x:CompositeSymEntry;
             (x:CompositeSymEntry).doCompositeThing(); // This also works
             y.doCompositeThing();
         }
-        when("SegStringSymEntry") {
+        when(EntryType.SegStringComposite) {
             var y:SegStringSymEntry = x:SegStringSymEntry;
             y.doSegStringThing();
         }
@@ -105,27 +119,24 @@ for i in 1..4 {
 produces output
 ```
 id: id_1
-entry has rawClass: SegStringSymEntry
-  entry.isAssignableTo(SegStringSymEntry): true
-  entry.isAssignableTo(AbstractSymEntry): true
-  entry.isAssignableTo(CompositeSymEntry): true
+entry has type: SegStringComposite
+  entry.isAssignableTo(Abstract): true
+  entry.isAssignableTo(Composite): true
+  entry.isAssignableTo(SegStringComposite): true
         doSegStringThing
 id: id_2
-entry has rawClass: SegStringSymEntry
-  entry.isAssignableTo(SegStringSymEntry): true
-  entry.isAssignableTo(AbstractSymEntry): true
-  entry.isAssignableTo(CompositeSymEntry): true
+entry has type: SegStringComposite
+  entry.isAssignableTo(Abstract): true
+  entry.isAssignableTo(Composite): true
+  entry.isAssignableTo(SegStringComposite): true
         doSegStringThing
 id: id_3
-entry has rawClass: CompositeSymEntry
-  entry.isAssignableTo(SegStringSymEntry): false
-  entry.isAssignableTo(AbstractSymEntry): true
-  entry.isAssignableTo(CompositeSymEntry): true
+entry has type: Composite
+  entry.isAssignableTo(Abstract): true
+  entry.isAssignableTo(Composite): true
         doing a CompositeSymEntry thing
         doing a CompositeSymEntry thing
 id: id_4
-entry has rawClass: AbstractSymEntry
-  entry.isAssignableTo(SegStringSymEntry): false
-  entry.isAssignableTo(AbstractSymEntry): true
-  entry.isAssignableTo(CompositeSymEntry): false
+entry has type: Abstract
+  entry.isAssignableTo(Abstract): true
 ```
