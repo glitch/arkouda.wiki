@@ -22,15 +22,18 @@ use Map;
 
 // Internal Types so we don't have to rely on strings
 enum EntryType {
-    Abstract,
-    TypedArray,
-    PrimitiveTypedArray,
-    ComplexTypedArray,
-    Composite,
-    SegStringComposite,
-    CategoricalComposite,
-    GroupByComposite,
-    Anything,
+    Abstract,  // Root Type
+    
+    TypedArray, // Parent type for Arrays with a dtype, legacy->GenSymEntry
+    PrimitiveTypedArray, // int, uint8, bool, etc.
+    ComplexTypedArray,   // DateTime, TimeDelta, IP Address, etc.
+    
+    Composite, // Parent type for things which are composites of arrays
+    SegStringComposite,    // SegString composed of offset-int[], bytes->uint(8)
+    CategoricalComposite,  // Categorical
+    GroupByComposite,      // GroupBy
+
+    Anything, // Placeholder to stick aritrary things in the map
     Unknown,
     None
 }
