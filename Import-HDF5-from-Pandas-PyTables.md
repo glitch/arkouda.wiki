@@ -99,3 +99,11 @@ Relevant section of the h5ls command `h5ls -drv yellow_tripdata_2020-01-head10.c
                    "values_block_3"   +144  [1] native 8-bit field
                } 145 bytes
 ```
+
+The contents of the `values_block_0_kind` (and all `values_block_#_kind` is actually a Python Pickled List object... which is non-portable, however I think it is still relatively parse-able:
+```
+    Attribute: values_block_0_kind scalar
+        Type:      153-byte null-terminated ASCII string
+        Data:  "(lp0\nVtrip_distance\np1\naVfare_amount\np2\naVextra\np3\naVmta_tax\np4\naVtip_amount\np5\naVimprovement_surcharge\np6\naVtotal_amount\np7\naVcongestion_surcharge\np8\na."
+```
+It looks like the opening is `(lp0\nV` followed by the column name, then `\np#\naV` where the number is the index position in the list.  The list part is `\np#\na.` which (I believe) signals the end of the list.
