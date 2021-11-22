@@ -180,4 +180,11 @@ for i in (0..#numMembers) {
 for member in members {
     writeln("idx:", member.memberIndex, ", name:", member.memberName, ", offset:", member.memberOffset);
 }
+
+// Clean up
+C_HDF5.H5Tclose(dtype_id);
+C_HDF5.H5Sclose(dspace_id);
+C_HDF5.H5Dclose(dset_id);
+C_HDF5.H5Gclose(gid);
+C_HDF5.H5Fclose(fid);
 ```
