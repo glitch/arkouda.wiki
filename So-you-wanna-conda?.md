@@ -4,8 +4,8 @@ I like to use Conda in a similar way that I use Git.  You can use Conda to manag
 
 Anaconda or Miniconda
 --------------------------------
-You can install the full version of Anaconda https://www.anaconda.com/products/individual
-Or use the Miniconda version: https://docs.conda.io/en/latest/miniconda.html
+- You can install the full version of Anaconda https://www.anaconda.com/products/individual
+- Or use the Miniconda version: https://docs.conda.io/en/latest/miniconda.html
 Either one is fine.
 
 Once it is set up we will make our conda base environment and start installing the various required packages.
