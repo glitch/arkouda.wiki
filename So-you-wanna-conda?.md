@@ -16,7 +16,9 @@ Set up conda-forge as an additional software repository.  Note: conda-forge is g
 Install it via:   conda config --add channels conda-forge
 Now edit your ~/.condarc file and set defaults back to the first position.  It should look like this:
 ```
-channels:                                                                                                                                                                   	- defaults                                                                                                                                                                	- conda-forge  
+channels:
+- defaults
+- conda-forge
 ```
 
 ## Conda environment creation
