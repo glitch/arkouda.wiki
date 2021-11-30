@@ -106,7 +106,8 @@ Follow the quickstart here:  https://chapel-lang.org/docs/usingchapel/QUICKSTART
 You will need to add a few env vars to your ~/.bashrc and add them to your path
 I.e. Something like the following, !! Adjust CHPL_HOME to match your installation !!
 ```
-export CHPL_HOME=~/opt/chapel-current                                                                                                                                     export PATH=$PATH:$CHPL_HOME/bin/linux64-x86_64
+export CHPL_HOME=~/opt/chapel-current
+export PATH=$PATH:$CHPL_HOME/bin/linux64-x86_64
 ```
 
 You’ll need to source your ~/.bashrc to make it take effect, and we’ll need to reactivate our conda env
