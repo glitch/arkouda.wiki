@@ -10,7 +10,7 @@ Either one is fine.
 
 Once it is set up we will make our conda base environment and start installing the various required packages.
 
-`##### Pre-requisites #####`
+## Pre-requisites
 Set up conda-forge as an additional software repository.  Note: conda-forge is greedy, it wants to be the repo you turn to first instead of the default anaconda so we’ll fix that.
 
 Install it via:   conda config --add channels conda-forge
@@ -129,14 +129,14 @@ ca ak-work
 ### Resume the MAIN QUEST:  Arkouda
 Github repos you will need
 If your network blocks ssh, make sure you use https when cloning
-> https://github.com/mhmerrill/arkouda
+> https://github.com/Bears-R-Us/arkouda
 
 While you’re at it, you may as well fork the repo so you can have full control over side-branches etc.
 Follow the github forking instructions 
 
 If you forked adjust the command below as necessary, if you went with the main repo you can cut&paste
 ```
-git clone https://github.com/mhmerrill/arkouda.git
+git clone https://github.com/Bears-R-Us/arkouda.git
 ```
 
 ### Build Arkouda
@@ -147,8 +147,8 @@ conda activate ak-work  # (if not already activated)  :: or `ca ak-work` if you 
 
 Edit Makefile.paths if not done already, add the following
 ```
-$(eval $(call add-path,/home/kyle/miniconda3/envs/ak-base))  
-make  ## Takes between 10-20 minutes... about 18 for my laptop
+$(eval $(call add-path,/home/kyle/miniconda3/envs/ak-base))
+make  ## Takes a bit
 ```
 
 Makefile.paths should be pointed to a conda env you don’t plan to delete.  You may need to adjust this file over time if you are changing versions of pyzmq/zmq h5py/hdf5.   If you manually installed those libs you can also leave Makefile.paths empty and use ENV vars to point to the appropriate zma and hdf5 paths.
