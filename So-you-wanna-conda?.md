@@ -38,12 +38,13 @@ conda install pytest
 conda install mypy
 conda install pexpect
 conda install pyfiglet
+conda install versioneer
 ```
 h5py also triggers install of hdf5 and numpy so we don’t have to do those separately.
 
 ### Alternate, minimal one-liner
 ```
-conda install pyzmq h5py pandas pytest mypy pexpect pyfiglet
+conda install pyzmq h5py pandas pytest mypy pexpect pyfiglet versioneer
 ```
 
 ### From conda-forge repo
