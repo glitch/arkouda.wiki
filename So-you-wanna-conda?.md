@@ -31,11 +31,12 @@ conda activate ak-base
 ### From standard conda repo
 ```
 conda install numpy==1.19.2
-conda install h5py
 conda install pyzmq==22.2.1
 conda install pandas==1.2.2
+conda install h5py
 conda install pytest
 conda install mypy
+conda install typd-ast
 conda install pexpect
 conda install pyfiglet
 conda install versioneer
