@@ -30,16 +30,16 @@ conda activate ak-base
 
 ### From standard conda repo
 ```
-conda install numpy==1.19.2
-conda install pyzmq==22.2.1
-conda install pandas==1.2.2
-conda install h5py
-conda install pytest
-conda install mypy==0.931
-conda install typd-ast
-conda install pexpect
-conda install pyfiglet
-conda install versioneer
+conda install numpy==1.19.2 --yes
+conda install pyzmq==22.2.1 --yes
+conda install pandas==1.2.2 --yes
+conda install h5py --yes
+conda install pytest --yes
+conda install mypy==0.931 --yes
+conda install typd-ast --yes
+conda install pexpect --yes
+conda install pyfiglet --yes
+conda install versioneer --yes
 ```
 h5py also triggers install of hdf5 and numpy so we don’t have to do those separately.
 
